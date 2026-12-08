@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>物联网单片机应用与开发 · 活页式教材（23 单元）</title>
+<title>物联网单片机应用与开发 · 活页式教材（21 单元）</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E6FD8'/%3E%3Cpath d='M14 20c10-5 20-5 36 2v26c-16-7-26-7-36-2V20z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M14 20c10-5 20-5 36 2' fill='none' stroke='%23B9D3EF' stroke-width='2'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -102,6 +102,9 @@
   }
   .btn-html{color:var(--blue);border-color:#B9D3EF;background:var(--blue-bg)}
   .btn-html:hover{background:var(--blue);color:#fff}
+  .btn-pdf{color:var(--green);border-color:#BFE4D3;background:var(--green-bg)}
+  .btn-pdf:hover{background:var(--green);color:#fff}
+  .btn-pdf.soon{color:var(--sub);border-color:var(--line);background:#F0F3F7;cursor:default}
   .btn svg{width:13px;height:13px;flex:0 0 auto}
 
   /* ===== 页脚 ===== */
@@ -184,9 +187,9 @@ html.k-on{scroll-padding-top:70px;}
     <h1>物联网单片机应用与开发</h1>
     <p class="sub">基于 IAP15L2K61S2 单片机与四梯物联网考核套件，按"懂原理 → 搭硬件 → 写程序 → 验功能"任务四步法组织，覆盖基础、单片机外设、传感器、通讯驱动、综合设计与智能家居六大模块。</p>
     <div class="stats">
-      <div class="stat"><b>23</b><span>个活页单元</span></div>
+      <div class="stat"><b>21</b><span>个活页单元</span></div>
       <div class="stat"><b>6</b><span>大学习模块</span></div>
-      <div class="stat"><b>23</b><span>个独立单文件</span></div>
+      <div class="stat"><b>18</b><span>份 PDF 配套</span></div>
     </div>
     <div class="tags">
       <span class="tag">GPIO 并口</span><span class="tag">定时器 / PWM</span><span class="tag">串口 UART</span>
@@ -219,9 +222,11 @@ html.k-on{scroll-padding-top:70px;}
 
 <footer>
   <div class="wrap">
-    <p>本页为《物联网单片机应用与开发》活页式教材首页，23 个单元均为<b>单个自包含 HTML 文件</b>（图片已内嵌），点击卡片即可打开，无需任何外部资源。</p>
+    <p>本页为《物联网单片机应用与开发》活页式教材首页，点击单元卡片可打开对应 <b>HTML 活页</b>或 <b>PDF 打印版</b>。</p>
     <div class="legend">
-      <i><span style="color:var(--blue)">●</span> 单文件活页教材（浏览器直接打开）</i>
+      <i><span style="color:var(--blue)">●</span> HTML 活页（浏览器直接打开）</i>
+      <i><span style="color:var(--green)">●</span> PDF 打印版（A4 排版）</i>
+      <i><span style="color:var(--sub)">●</span> PDF 待生成（RC522 单元）</i>
     </div>
   </div>
 </footer>
@@ -298,23 +303,17 @@ const MODULES = [
         brief:"异构网络桥接原理、双驱动移植、宏切换与双向数据转换。",
         html:"综合项目-拓展-LoRa无线与RS485有线的桥接转换.html", pdf:"pdf/综合项目-拓展-LoRa无线与RS485有线的桥接转换.pdf" }
     ]},
-  { id:"m6", no:"模块六", title:"物联网智能家居模块", desc:"RC522 RFID 门禁：原理、读卡、按键管理、Web 上位机（5 个单元）", cls:"orange",
+  { id:"m6", no:"模块六", title:"物联网智能家居模块", desc:"RC522 RFID 门禁：读卡、按键管理、Web 上位机（4 课时 + 拓展）", cls:"orange",
     units:[
-      { u:"19", name:"RFID 射频识别原理分析",
-        brief:"RFID 三要素、分类、无源标签电磁感应取电、ISO14443A 前后向链路与一次识别流程。",
-        html:"RFID原理分析.html" },
-      { u:"20", name:"RC522 读卡号原理分析",
-        brief:"读卡流程、数据通路全景、ISO/IEC 14443 寻卡对话、BitFramingReg 与 SPI 读写寄存器。",
-        html:"读卡号原理分析.html" },
-      { u:"21", name:"物联网智能家居模块 · RC522 RFID 门禁（4 课时）",
+      { u:"19", name:"物联网智能家居模块 · RC522 RFID 门禁（4 课时）",
         brief:"RFID/NFC 原理、SPI 通信、硬件接线、读卡程序串口测试、按键管理门禁。",
-        html:"物联网智能家居模块-RC522门禁.html" },
-      { u:"22", name:"物联网智能家居模块 · RC522 门禁与上位机管理",
+        html:"物联网智能家居模块-RC522门禁.html", pdf:"" },
+      { u:"20", name:"物联网智能家居模块 · RC522 门禁与上位机管理",
         brief:"门禁 + 串口/Web 上位机，卡表管理（添加/删除卡）、LED 与数码管门锁状态显示。",
-        html:"物联网智能家居模块-RC522门禁与上位机.html" },
-      { u:"23", name:"RC522 门禁上位机 · 串口调试与 Web Serial",
+        html:"物联网智能家居模块-RC522门禁与上位机.html", pdf:"" },
+      { u:"21", name:"RC522 门禁上位机 · 串口调试与 Web Serial",
         brief:"HTML 串口上位机设计、Web Serial 连接、指令协议与调试方法。",
-        html:"RC522门禁上位机-串口调试与WebSerial.html" }
+        html:"RC522门禁上位机-串口调试与WebSerial.html", pdf:"" }
     ]}
 ];
 
@@ -343,11 +342,15 @@ MODULES.forEach(function(mod){
   let html = '<div class="mod-head"><span class="mod-no">' + mod.no + '</span><h2 id="k-sec-2">' + mod.title + '</h2><p>' + mod.desc + '</p></div>';
   html += '<div class="grid">';
   mod.units.forEach(function(u){
+    const pdfBtn = u.pdf
+      ? '<a class="btn btn-pdf" href="' + u.pdf + '">' + svgPdf() + ' PDF 打印版</a>'
+      : '<span class="btn btn-pdf soon">' + svgPdf() + ' PDF 待生成</span>';
     html += '<div class="card">'
       + '<div class="top"><span class="uidx">' + u.u + '</span><h3 id="k-sec-2-1">' + u.name + '</h3></div>'
       + '<p>' + u.brief + '</p>'
       + '<div class="links">'
-      + '<a class="btn btn-html" href="' + u.html + '">' + svgHtml() + ' 打开活页</a>'
+      + '<a class="btn btn-html" href="' + u.html + '">' + svgHtml() + ' HTML 活页</a>'
+      + pdfBtn
       + '</div></div>';
   });
   html += '</div>';
@@ -357,6 +360,9 @@ MODULES.forEach(function(mod){
 
 function svgHtml(){
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>';
+}
+function svgPdf(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg>';
 }
 </script>
 <script>
